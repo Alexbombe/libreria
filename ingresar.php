@@ -12,13 +12,18 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-    <title>Document</title>
+    <title>Bienvenido</title>
 </head>
 <body>
     <!-- incluimos el encabezado. -->
     <?php include 'header.php'; ?>
 
     <?php
+        $_SESSION['admin'] = false;
+
+        // depende de dónde se ingrese (usuario normal, administrador) la tabla a consultar va a ser diferente.
+        $tabla = $_SESSION['tabla'];
+
         // abrimos la conexión.
         $conn = mysqli_connect("db", "usuario", "2004+Aa2004", "libreria");
 
@@ -31,7 +36,7 @@
         $passwd = mysqli_real_escape_string($conn, $_POST["passwd"]);
 
         // construimos el query.
-        $sql = "SELECT * FROM usuario WHERE correo = '$correo';";
+        $sql = "SELECT * FROM `$tabla` WHERE correo = '$correo';";
 
         // obtenemos el resultado.
         $resultado = mysqli_query($conn, $sql);
@@ -47,6 +52,10 @@
                 // registramos las variables en la sesión.
                 $_SESSION['usuario_id'] = $row['usuarioID'];
                 $_SESSION['nombre'] = $row['nombre'];
+
+                if("administrador" == $tabla) {
+                    $_SESSION['admin'] = true;
+                }
 
                 echo 'Bienvenido';
             }

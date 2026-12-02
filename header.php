@@ -1,9 +1,17 @@
 <?php
     $id = session_status();
 
-    if($id == PHP_SESSION_DISABLED) {
+    if( $id == PHP_SESSION_NONE ) {
         session_start();
     }
+
+    // checamos si ya está registrado el usuario.
+    $registrado = isset($_SESSION['usuario_id']);
+
+    // incluimos el PHP del PopOver del perfil.
+    ob_start();
+    include 'popover.php';
+    $contenidoPopover = ob_get_clean();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -34,7 +42,7 @@
             <div class="collapse navbar-collapse" id="mynavbar">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="javascript:void(0)">Catálogo</a>
+                        <a class="nav-link" href="catalogo.php">Catálogo</a>
                     </li>
 
                     <!-- menú de categorías -->
@@ -57,7 +65,7 @@
                 <!-- carrito de compras -->
                 <?php
                     // Si el usuario ya entró a su cuenta, se muestra el carrito.
-                    if( isset($_SESSION['usuario_id']) ) {
+                    if($registrado) {
                         echo '
                             <a class="navbar-brand" href="javascript:void(0)">
                                 <img src="carrito.png" style="width: 50px; height: 50px;">
@@ -65,21 +73,31 @@
                         ';
                     }
                 ?>
-                
 
                 <!-- perfil -->
-                <div class="dropdown">
-                    <a class="navbar-brand" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <a href="javascript:void(0)"
+                    id="popoverPerfil"
+                    tabindex="0"
+                    role="button"
+                    title="Opciones de perfil"
+                    data-bs-toggle="popover"
+                    data-bs-html="true"
+                    data-bs-trigger="focus"
+                    data-bs-placement="bottom">
                         <img src="perfil.png" style="width: 50px; height: 50px;" alt="Perfil">
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="login.php">Iniciar sesión</a></li>
-                        <li><a class="dropdown-item" href="sign-in.php">Registrarse</a></li>
-                    </ul>
-                </div>
+                </a>
 
             </div>
         </div>
     </nav>
+
+    <!-- JS para el "popover" -->
+    <script>
+        const popoverTrigger = document.getElementById('popoverPerfil');
+        const popover = new bootstrap.Popover(popoverTrigger, {
+            html: true,
+            content: <?php echo json_encode($contenidoPopover); ?>
+        });
+    </script>
 </body>
 </html>

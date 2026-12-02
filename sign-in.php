@@ -1,3 +1,6 @@
+<?php
+    session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,12 +12,12 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-
     <title>Registrarse</title>
 </head>
 <body>
     <!-- incluir el encabezado -->
     <?php include 'header.php'; ?>
+
 
     <!-- formulario -->
      <div class="container p-5 my-5 bg-dark text-white rounded" style="width: 500px;">

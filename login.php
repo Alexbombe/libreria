@@ -1,5 +1,7 @@
 <?php
     session_start();
+
+    $_SESSION['tabla'] = "usuario";
 ?>
 <!DOCTYPE html>
 <html lang="en">
