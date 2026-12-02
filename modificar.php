@@ -54,6 +54,7 @@
                                 <th>Categoría</th>
                                 <th>Publicación</th>
                                 <th class="text-end">Existencias</th>
+                                <th class="text-end">Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -81,6 +82,14 @@
                                         <?php else: ?>
                                             <span class="badge text-bg-danger">Agotado</span>
                                         <?php endif; ?>
+                                    </td>
+                                    <td class="text-end text-nowrap">
+                                        <a href="editar_libro.php?id=<?php echo (int) $l['libroID']; ?>" class="btn btn-outline-light btn-sm">Modificar</a>
+                                        <form action="eliminar_libro.php" method="post" class="d-inline"
+                                              onsubmit="return confirm('¿Eliminar «<?php echo htmlspecialchars(addslashes($l['titulo']), ENT_QUOTES); ?>»? Esta acción no se puede deshacer.');">
+                                            <input type="hidden" name="libroID" value="<?php echo (int) $l['libroID']; ?>">
+                                            <button class="btn btn-outline-danger btn-sm">Borrar</button>
+                                        </form>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
