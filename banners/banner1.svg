@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+</defs>
+<rect width="1200" height="400" fill="url(#g)"/><rect width="1200" height="400" fill="url(#grid)"/>
+<text x="70" y="170" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="58" font-weight="700" fill="#ffffff">Kernel Library</text>
+<text x="70" y="225" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="26" fill="#5eead4">Tu librería de informática y computación</text>
+<rect x="70" y="255" width="120" height="6" rx="3" fill="#5eead4"/>
+<g transform="translate(700 60)">
+<rect width="430" height="270" rx="14" fill="#0b1220" stroke="#334155" stroke-width="2"/>
+<rect width="430" height="38" rx="14" fill="#1e293b"/><rect y="24" width="430" height="14" fill="#1e293b"/>
+<circle cx="24" cy="19" r="7" fill="#f87171"/><circle cx="48" cy="19" r="7" fill="#fbbf24"/><circle cx="72" cy="19" r="7" fill="#4ade80"/>
+<g font-family="Consolas,Menlo,monospace" font-size="20">
+<text x="24" y="85" fill="#5eead4">$ ls /biblioteca</text>
+<text x="24" y="120" fill="#e2e8f0">sistemas_operativos/</text>
+<text x="24" y="150" fill="#e2e8f0">bases_de_datos/</text>
+<text x="24" y="180" fill="#e2e8f0">redes/  algoritmos/</text>
+<text x="24" y="225" fill="#5eead4">$ _</text></g></g>
+</svg>

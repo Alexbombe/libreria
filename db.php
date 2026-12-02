@@ -1,5 +1,12 @@
 <?php
     session_start();
+    include 'categorias.php';
+
+    // solo el administrador puede dar de alta libros.
+    if( empty($_SESSION['admin']) ) {
+        http_response_code(403);
+        die('Acceso restringido.');
+    }
 
     // abrimos la conexión.
     $conn = mysqli_connect("db", "usuario", "2004+Aa2004", "libreria");
@@ -19,6 +26,11 @@
         $pais          = trim($_POST['pais'] ?? '');
         $contraportada = trim($_POST['contraportada'] ?? '');
         $cantidad      = (int) ($_POST['cantidad'] ?? 0);
+        $categoria     = $_POST['categoria'] ?? '';
+
+        if( !in_array($categoria, $CATEGORIAS, true) ) {
+            $error = 'Categoría no válida.';
+        }
 
         // validamos la fecha de publicación (formato YYYY-MM-DD).
         $fecha = date('Y-m-d', strtotime($_POST['publicacion'] ?? ''));
@@ -27,7 +39,9 @@
         $dir = __DIR__ . '/portadas/';
         $permitidos = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
 
-        if( !isset($_FILES['portada']) || $_FILES['portada']['error'] !== UPLOAD_ERR_OK ) {
+        if( $error !== '' ) {
+            // ya hay un error (categoría); no se sube nada.
+        } elseif( !isset($_FILES['portada']) || $_FILES['portada']['error'] !== UPLOAD_ERR_OK ) {
             $error = 'Error al recibir la portada.';
         } else {
             $mime = mime_content_type($_FILES['portada']['tmp_name']);
@@ -49,10 +63,10 @@
             $ruta = 'portadas/' . $nombre_unico;
 
             $stmt = mysqli_prepare($conn,
-                "INSERT INTO libro (titulo, autor, publicacion, contraportada, portada, cantidad, editorial, pais)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-            mysqli_stmt_bind_param($stmt, "sssssiss",
-                $titulo, $autor, $fecha, $contraportada, $ruta, $cantidad, $editorial, $pais);
+                "INSERT INTO libro (titulo, autor, publicacion, contraportada, portada, cantidad, editorial, pais, categoria)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            mysqli_stmt_bind_param($stmt, "sssssisss",
+                $titulo, $autor, $fecha, $contraportada, $ruta, $cantidad, $editorial, $pais, $categoria);
 
             if( !mysqli_stmt_execute($stmt) ) {
                 $error = 'Error al guardar: ' . mysqli_error($conn);
@@ -82,10 +96,12 @@
             <?php if( $error === '' ): ?>
                 <h1 class="text-white text-center">¡Libro registrado!</h1>
                 <a href="altas.php" class="btn btn-primary mt-3">Registrar otro libro</a>
+                <a href="modificar.php" class="btn btn-outline-light mt-2">Volver a la lista</a>
             <?php else: ?>
                 <h1 class="text-white text-center">No se pudo registrar</h1>
                 <p class="text-danger text-center"><?php echo htmlspecialchars($error); ?></p>
                 <a href="altas.php" class="btn btn-outline-light mt-3">Volver al formulario</a>
+                <a href="modificar.php" class="btn btn-outline-secondary mt-2">Volver a la lista</a>
             <?php endif; ?>
         </div>
     </div>

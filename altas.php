@@ -1,5 +1,12 @@
 <?php
     session_start();
+    include 'categorias.php';
+
+    // solo el administrador puede dar de alta libros.
+    if( empty($_SESSION['admin']) ) {
+        http_response_code(403);
+        die('Acceso restringido.');
+    }
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -39,6 +46,17 @@
                 <div class="mb-3">
                     <label for="editorial" class="form-label text-white fw-bold">Editorial:</label>
                     <input type="text" class="form-control bg-dark text-white border-secondary" id="editorial" placeholder="Ingrese la editorial" name="editorial" required>
+                </div>
+
+                <!-- categoría -->
+                <div class="mb-3">
+                    <label for="categoria" class="form-label text-white fw-bold">Categoría:</label>
+                    <select class="form-select bg-dark text-white border-secondary" id="categoria" name="categoria" required>
+                        <option value="" selected disabled>Seleccione una categoría</option>
+                        <?php foreach( $CATEGORIAS as $cat ): ?>
+                            <option value="<?php echo htmlspecialchars($cat); ?>"><?php echo htmlspecialchars($cat); ?></option>
+                        <?php endforeach; ?>
+                    </select>
                 </div>
 
                 <!-- país -->

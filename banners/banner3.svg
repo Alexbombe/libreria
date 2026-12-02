@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c0519"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+</defs>
+<rect width="1200" height="400" fill="url(#g)"/><rect width="1200" height="400" fill="url(#grid)"/>
+<text x="70" y="170" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="58" font-weight="700" fill="#ffffff">Bases de datos</text>
+<text x="70" y="225" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="26" fill="#fca5a5">SQL, modelos y diseño explicados por los mejores</text>
+<rect x="70" y="255" width="120" height="6" rx="3" fill="#fca5a5"/><g transform="translate(740 150)"><path d="M0 24v110c0 18 45 30 90 30s90-12 90-30V24" fill="#f43f5e" fill-opacity=".85"/>
+<ellipse cx="90" cy="24" rx="90" ry="26" fill="#f43f5e"/><ellipse cx="90" cy="24" rx="90" ry="26" fill="#fff" fill-opacity=".15"/>
+<path d="M0 74c0 18 45 30 90 30s90-12 90-30M0 114c0 18 45 30 90 30s90-12 90-30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></g><g transform="translate(930 70)"><path d="M0 24v110c0 18 45 30 90 30s90-12 90-30V24" fill="#fb923c" fill-opacity=".85"/>
+<ellipse cx="90" cy="24" rx="90" ry="26" fill="#fb923c"/><ellipse cx="90" cy="24" rx="90" ry="26" fill="#fff" fill-opacity=".15"/>
+<path d="M0 74c0 18 45 30 90 30s90-12 90-30M0 114c0 18 45 30 90 30s90-12 90-30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></g><g transform="translate(990 190)"><path d="M0 24v110c0 18 45 30 90 30s90-12 90-30V24" fill="#a78bfa" fill-opacity=".85"/>
+<ellipse cx="90" cy="24" rx="90" ry="26" fill="#a78bfa"/><ellipse cx="90" cy="24" rx="90" ry="26" fill="#fff" fill-opacity=".15"/>
+<path d="M0 74c0 18 45 30 90 30s90-12 90-30M0 114c0 18 45 30 90 30s90-12 90-30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></g>
+</svg>

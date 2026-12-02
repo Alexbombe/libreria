@@ -8,6 +8,10 @@
         <span class="small text-muted text-center">
             Hola, <?php echo htmlspecialchars($_SESSION['nombre'] ?? 'Usuario'); ?>
         </span>
+        <?php if (empty($_SESSION['admin'])): ?>
+            <a href="carrito.php" class="btn btn-outline-primary btn-sm">Mi carrito</a>
+            <a href="historial.php" class="btn btn-outline-secondary btn-sm">Mi historial</a>
+        <?php endif; ?>
         <a href="logout.php" class="btn btn-outline-danger btn-sm">Cerrar sesión</a>
     </div>
 <?php else: ?>
